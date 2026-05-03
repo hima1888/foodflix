@@ -1,0 +1,353 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   FOODFLIX — Cinematic Design System
+   ═══════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --color-primary: 255, 107, 53;
+    --color-accent-purple: 124, 58, 237;
+    --color-accent-cyan: 6, 182, 212;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 107, 53, 0.3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 53, 0.3);
+    border-radius: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 107, 53, 0.5);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 107, 53, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* ─── Glassmorphism Cards ─── */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .dark .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  /* ─── Gradient Text ─── */
+  .gradient-text {
+    background: linear-gradient(135deg, #ff6b35, #ff8f65, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-alt {
+    background: linear-gradient(135deg, #7c3aed, #06b6d4, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Glow Effects ─── */
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.3), 0 0 60px rgba(255, 107, 53, 0.1);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 60px rgba(124, 58, 237, 0.1);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.1);
+  }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    @apply relative overflow-hidden px-6 py-3 rounded-2xl font-semibold text-white
+           bg-gradient-to-r from-primary-500 to-primary-600
+           hover:from-primary-600 hover:to-primary-700
+           transition-all duration-300 ease-out
+           hover:shadow-glow active:scale-95;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-2xl font-semibold
+           border border-primary-500/30 text-primary-500
+           hover:bg-primary-500/10 transition-all duration-300
+           active:scale-95;
+  }
+
+  .btn-glass {
+    @apply px-6 py-3 rounded-2xl font-semibold
+           glass text-white hover:bg-white/10
+           transition-all duration-300 active:scale-95;
+  }
+
+  /* ─── Inputs ─── */
+  .input-glass {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-white/5 border border-white/10
+           text-white placeholder-gray-500
+           focus:outline-none focus:border-primary-500/50 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-300;
+  }
+
+  .dark .input-field {
+    @apply bg-white/5 border-white/10 text-white placeholder-gray-500
+           focus:border-primary-500/50 focus:ring-primary-500/20;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-gray-50 border border-gray-200
+           text-gray-900 placeholder-gray-400
+           focus:outline-none focus:border-primary-500/50 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-300;
+  }
+
+  /* ─── Skeleton Loader ─── */
+  .skeleton {
+    @apply relative overflow-hidden bg-gray-200 dark:bg-white/5 rounded-xl;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  /* ─── Category Scroll ─── */
+  .scroll-container {
+    @apply flex gap-4 overflow-x-auto pb-4;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ─── Netflix-style Row ─── */
+  .netflix-row {
+    @apply relative;
+  }
+
+  .netflix-row .scroll-content {
+    @apply flex gap-5 overflow-x-auto pb-4 px-1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+
+  .netflix-row .scroll-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ─── Food Card ─── */
+  .food-card {
+    @apply relative rounded-2xl overflow-hidden cursor-pointer
+           transition-all duration-500 ease-out;
+    min-width: 280px;
+    flex-shrink: 0;
+  }
+
+  .food-card:hover {
+    transform: scale(1.05);
+    z-index: 10;
+  }
+
+  .dark .food-card {
+    @apply bg-white/5 border border-white/10;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark .food-card:hover {
+    box-shadow: 0 20px 60px rgba(255, 107, 53, 0.15), 0 0 40px rgba(255, 107, 53, 0.05);
+    border-color: rgba(255, 107, 53, 0.3);
+  }
+
+  .food-card {
+    @apply bg-white border border-gray-100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .food-card:hover {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ─── Hero Gradient Animation ─── */
+  .hero-gradient {
+    background: linear-gradient(
+      -45deg,
+      #0a0a1e,
+      #1a0a2e,
+      #0a1a2e,
+      #1a1a0e
+    );
+    background-size: 400% 400%;
+    animation: heroGradient 15s ease infinite;
+  }
+
+  @keyframes heroGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero-gradient-light {
+    background: linear-gradient(
+      -45deg,
+      #fff7ed,
+      #fdf2f8,
+      #eff6ff,
+      #ecfdf5
+    );
+    background-size: 400% 400%;
+    animation: heroGradient 15s ease infinite;
+  }
+
+  /* ─── Status Badge ─── */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .status-preparing {
+    @apply bg-amber-500/10 text-amber-500 border border-amber-500/20;
+  }
+
+  .status-onway {
+    @apply bg-blue-500/10 text-blue-500 border border-blue-500/20;
+  }
+
+  .status-delivered {
+    @apply bg-emerald-500/10 text-emerald-500 border border-emerald-500/20;
+  }
+
+  /* ─── Leaflet Map Overrides ─── */
+  .leaflet-container {
+    @apply rounded-2xl;
+    z-index: 1;
+  }
+
+  .dark .leaflet-tile {
+    filter: brightness(0.7) contrast(1.2) saturate(0.8);
+  }
+
+  /* ─── Page Container ─── */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    @apply border-t border-gray-200 dark:border-white/5;
+  }
+
+  /* ─── 3D Credit Card ─── */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-right {
+    mask-image: linear-gradient(to right, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  }
+
+  .mask-fade-left {
+    mask-image: linear-gradient(to left, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 80%, transparent 100%);
+  }
+}
